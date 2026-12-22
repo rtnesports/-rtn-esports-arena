@@ -91,8 +91,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 // STEP 1: Paste your Supabase Project URL and publishable/anon key here.
 // These two values are intended for browser use. NEVER paste a service_role key.
-const SUPABASE_URL = 'PASTE_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://ghvawjlmlpiwipmdmfoc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_nLVkr3K71HE-7saTB5XZBQ_0EoehkQO';
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
 const db = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
 const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('nav button')];
