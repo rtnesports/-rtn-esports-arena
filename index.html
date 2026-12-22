@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c0f">
+<meta name="description" content="RTN ESPORTS ARENA — tournaments, team registration and verified rankings.">
+<title>RTN ESPORTS ARENA | Represent Ratnagiri</title>
+<style>
+:root{--bg:#090a0d;--panel:#14161b;--panel2:#1d2027;--line:#30343d;--gold:#f5c518;--muted:#a8adb7;--white:#f7f7f8;--green:#55d98c;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101115f2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}.logo{width:42px;height:42px;background:var(--gold);color:#111;border-radius:10px;display:grid;place-items:center;font-weight:1000}
+.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button,.btn{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 12px;border-radius:8px;cursor:pointer;font-weight:700}
+nav button:hover,nav button.active{background:#27230f;color:var(--gold);border-color:#5d4c0a}
+main{max-width:1120px;margin:26px auto;padding:0 20px}.page{display:none}.page.active{display:block}
+.hero{min-height:330px;border:1px solid #4b411c;border-radius:20px;padding:38px;display:flex;align-items:center;background:radial-gradient(circle at 80% 20%,#5c4816 0,transparent 32%),linear-gradient(120deg,#191a1f,#0e0f12)}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:12px 0}.gold{color:var(--gold)}.muted,.small{color:var(--muted)}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:900}
+.hero p{max-width:550px;color:#c4c7ce}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.primary{background:var(--gold);color:#111;border:0}.secondary{border:1px solid #74611b;color:var(--gold);background:transparent}.btn{padding:11px 16px}.btn:disabled{opacity:.55;cursor:not-allowed}
+.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.grid.two{grid-template-columns:repeat(2,1fr)}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.stat strong{display:block;font-size:27px;color:var(--gold)}.stat span,.small{font-size:12px}
+h2{font-size:25px;margin:8px 0 16px}h3{margin:0 0 8px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 12px}
+.tag{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800;background:#2d2814;color:var(--gold)}.tag.green{background:#123522;color:#64e69b}.tag.gray{background:#292c33;color:#c4c7ce}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}td{font-size:14px}
+form{display:grid;gap:12px}label{font-size:12px;color:#c4c7ce;font-weight:700}input,select,textarea{display:block;width:100%;margin-top:5px;background:#0e1014;color:white;border:1px solid #3a3f49;border-radius:8px;padding:12px;font:inherit}
+input:focus,select:focus{outline:1px solid var(--gold);border-color:var(--gold)}.notice{padding:12px 14px;border:1px solid #62531c;background:#211d10;border-radius:10px;color:#e7d99c;font-size:13px;margin:12px 0}
+.notice.error{border-color:#743b3b;background:#281515;color:#ffc4c4}.notice.ok{border-color:#245b3c;background:#102319;color:#b8f4cf}
+.list{display:grid;gap:9px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pill{font-size:11px;color:#111;background:var(--gold);padding:3px 8px;border-radius:20px;font-weight:900}
+footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;color:var(--muted);font-size:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;padding:12px 18px;border-radius:9px;font-weight:800;display:none;z-index:10}
+.hidden{display:none!important}.status{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.top{align-items:flex-start;padding:12px 0;flex-direction:column}.wrap{padding:0 14px}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap;font-size:12px;padding:8px}.hero{padding:25px;min-height:300px}.stats,.grid{grid-template-columns:1fr 1fr}main{padding:0 14px}.grid.two{grid-template-columns:1fr}th,td{padding:9px 5px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><div class="logo">RTN</div><div>RTN ESPORTS<small>ARENA</small></div></div>
+ <nav id="nav">
+  <button class="active" data-page="home">Home</button><button data-page="tournaments">Tournaments</button><button data-page="register">Register</button><button data-page="leaderboard">Leaderboard</button><button data-page="players">Players</button><button data-page="history">History</button><button data-page="notices">Notices</button><button data-page="owner">Owner Login</button>
+ </nav>
+</div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div><div class="eyebrow">WELCOME TO RTN ESPORTS ARENA</div><h1><span class="gold">ONE TEAM.</span><br>ONE DREAM.</h1><h2 class="gold">REPRESENT RATNAGIRI.</h2><p>A community-driven competitive gaming platform for tournaments, team registration, match updates and player rankings.</p><div class="actions"><button class="btn primary" onclick="showPage('tournaments')">Explore Tournaments</button><button class="btn secondary" onclick="showPage('register')">Register Your Team</button></div></div></div>
+ <div class="stats"><div class="stat"><strong id="slotStat">12</strong><span>TEAM SLOTS · FEATURED CUP</span></div><div class="stat"><strong>06</strong><span>MATCHES SCHEDULED</span></div><div class="stat"><strong>27 DEC</strong><span>2026 · TOURNAMENT DATE</span></div></div>
+ <div class="section-head"><h2>Featured Tournament</h2><span class="tag">UPCOMING</span></div>
+ <div class="card"><div class="eyebrow">FREE FIRE MAX · SQUAD</div><h2 class="gold">RTN OPEN SQUAD CUP</h2><p class="muted">12 Teams · 4 Players per Team · 6 Matches · 1 Kill = 1 Point</p><p>Start: 3:00 PM · 27 December 2026</p><button class="btn primary" onclick="showPage('tournaments')">View Tournament Details</button></div>
+ <div id="connectionState" class="notice">Connecting to tournament database…</div>
+</section>
+<section id="tournaments" class="page">
+ <div class="eyebrow">COMPETE WITH THE BEST</div><h1>Tournaments</h1>
+ <div class="card"><span class="tag">UPCOMING</span><h2 class="gold">RTN OPEN SQUAD CUP</h2><p class="muted">Free Fire MAX · Squad · 12 Teams · 6 Matches</p><div class="grid two"><div><span class="small">DATE</span><h3>27 December 2026</h3></div><div><span class="small">START TIME</span><h3>3:00 PM IST</h3></div></div><p>All 12 teams play all six matches. Final ranking is based on cumulative placement and kill points.</p><button class="btn primary" onclick="showPage('register')">Team Registration</button></div>
+ <div class="notice">Room ID and password are shared only with approved team captains shortly before each match. Never publish room credentials on the public page.</div>
+ <h2>Match Schedule</h2><div class="card"><table><thead><tr><th>Match</th><th>Match Time</th><th>Room Release</th></tr></thead><tbody><tr><td>M1</td><td>3:00 PM</td><td>2:45 PM</td></tr><tr><td>M2</td><td>3:50 PM</td><td>3:35 PM</td></tr><tr><td>M3</td><td>4:40 PM</td><td>4:25 PM</td></tr><tr><td>M4</td><td>5:30 PM</td><td>5:15 PM</td></tr><tr><td>M5</td><td>6:20 PM</td><td>6:05 PM</td></tr><tr><td>M6</td><td>7:10 PM</td><td>6:55 PM</td></tr></tbody></table></div>
+</section>
+<section id="register" class="page">
+ <div class="eyebrow">JOIN THE ARENA</div><h1>Team Registration</h1>
+ <div class="notice">Submit only player in-game names (IGNs). Do not enter phone numbers, passwords, home addresses or other private information. Registration is subject to Owner approval.</div>
+ <div class="card"><form id="regForm">
+  <label>Team Name<input name="team_name" required maxlength="32" autocomplete="organization" placeholder="Example: Team Ratnagiri"></label>
+  <label>Captain IGN<input name="captain_ign" required maxlength="24" placeholder="In-game name"></label>
+  <label>Game<select name="game" required><option>Free Fire MAX</option><option>BGMI</option></select></label>
+  <label>Player 2 IGN<input name="player2_ign" required maxlength="24" placeholder="Player 2"></label>
+  <label>Player 3 IGN<input name="player3_ign" required maxlength="24" placeholder="Player 3"></label>
+  <label>Player 4 IGN<input name="player4_ign" required maxlength="24" placeholder="Player 4"></label>
+  <label>Slot Preference<select name="slot_preference"><option value="auto">Auto Assign</option><option value="1">Slot 1</option><option value="2">Slot 2</option><option value="3">Slot 3</option><option value="4">Slot 4</option><option value="5">Slot 5</option><option value="6">Slot 6</option><option value="7">Slot 7</option><option value="8">Slot 8</option><option value="9">Slot 9</option><option value="10">Slot 10</option><option value="11">Slot 11</option><option value="12">Slot 12</option></select></label>
+  <label><input type="checkbox" name="confirm" required style="display:inline;width:auto"> I confirm these team details are accurate and agree to tournament rules.</label>
+  <button class="btn primary" id="regSubmit" type="submit">Submit Registration</button>
+ </form><p id="regResult" class="status" aria-live="polite"></p></div>
+</section>
+<section id="leaderboard" class="page">
+ <div class="eyebrow">LIVE + FINAL RANKINGS</div><h1>Leaderboard</h1><div class="notice">Only results approved by the Owner are shown here. Scores refresh automatically when Realtime is enabled.</div>
+ <div class="card"><div class="row"><b>RTN OPEN SQUAD CUP</b><span class="tag green" id="boardState">LOADING</span></div><div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>Team</th><th>Placement Pts</th><th>Kills</th><th>Total</th></tr></thead><tbody id="leaderboardRows"><tr><td colspan="5" class="muted">Loading verified scores…</td></tr></tbody></table></div></div>
+ <p class="muted small">Total = placement points + kill points. A no-show team receives 0 for that match.</p>
+</section>
+<section id="players" class="page"><div class="eyebrow">COMMUNITY PROFILES</div><h1>Players</h1><div class="card"><h2 class="gold">Public Player Profiles</h2><p>Public listings show only in-game name, team and approved tournament achievements. Private contact details are never displayed.</p><div id="playerList" class="muted">Player profiles will appear after verified results are published.</div></div></section>
+<section id="history" class="page"><div class="eyebrow">PAST COMPETITIONS</div><h1>Tournament History</h1><div class="card"><p class="muted">Verified champions, top teams and highlights will be published here after each tournament.</p><div id="historyList">No completed tournaments published yet.</div></div></section>
+<section id="notices" class="page"><div class="eyebrow">LATEST UPDATES</div><h1>Announcements</h1><div id="noticeList" class="list"><div class="card"><span class="tag">IMPORTANT</span><h3>RTN OPEN SQUAD CUP</h3><p>Scheduled for 27 December 2026 at 3:00 PM IST.</p></div></div></section>
+<section id="owner" class="page">
+ <div class="eyebrow">RESTRICTED AREA</div><h1>Owner Dashboard</h1><div class="notice">Owner access only. Use the email/password account you create in Supabase. Never share your password or place service-role keys in this website.</div>
+ <div class="card" id="loginCard"><form id="loginForm"><label>Owner Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button class="btn primary" type="submit" id="loginBtn">Owner Login</button></form><p id="loginMsg" class="status" aria-live="polite"></p></div>
+ <div class="card hidden" id="ownerPanel"><div class="row"><b id="ownerEmail"></b><button class="btn secondary" id="logoutBtn">Sign Out</button></div><h2>Pending Registrations</h2><div id="pendingList">Loading…</div><h2 style="margin-top:24px">Publish Match Score</h2><form id="scoreForm"><label>Team Name<input name="team_name" required maxlength="32"></label><label>Match Number<select name="match_no"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Placement Points<input name="placement_points" type="number" min="0" max="100" required></label><label>Kills<input name="kills" type="number" min="0" max="99" required></label><button class="btn primary" type="submit">Save Verified Score</button></form><p id="scoreMsg" class="status"></p></div>
+</section>
+<footer><div class="brand"><div class="logo">RTN</div><div>RTN ESPORTS<small>ARENA</small></div></div><p>ONE TEAM. ONE DREAM. REPRESENT RATNAGIRI.</p><p>© 2026 RTN ESPORTS ARENA · Public Website</p></footer>
+</main><div id="toast"></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// STEP 1: Paste your Supabase Project URL and publishable/anon key here.
+// These two values are intended for browser use. NEVER paste a service_role key.
+const SUPABASE_URL = 'PASTE_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY = 'PASTE_SUPABASE_ANON_KEY';
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
+const db = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
+const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('nav button')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='owner')refreshOwner();if(id==='leaderboard')loadLeaderboard()}
+window.showPage=showPage;nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
+function msg(id,s,kind=''){const el=document.getElementById(id);el.textContent=s;el.className='status '+kind}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function ready(){return !!db}
+if(!ready()){document.getElementById('connectionState').textContent='Setup required: connect Supabase using the instructions in README.md. Registration and live data are disabled until configured.';document.getElementById('connectionState').classList.add('error');document.getElementById('boardState').textContent='NOT CONNECTED';document.getElementById('leaderboardRows').innerHTML='<tr><td colspan="5" class="muted">Database connection not configured yet.</td></tr>'}
+else {document.getElementById('connectionState').textContent='Database connected. Public tournament data is ready.';document.getElementById('connectionState').classList.add('ok');loadLeaderboard();loadNotices();db.auth.onAuthStateChange(()=>refreshOwner());}
+document.getElementById('regForm').addEventListener('submit',async e=>{e.preventDefault();if(!ready()){msg('regResult','Registration is not active yet. Website owner must finish database setup.','error');return}
+ const f=e.currentTarget,d=Object.fromEntries(new FormData(f).entries());const payload={team_name:d.team_name.trim(),captain_ign:d.captain_ign.trim(),game:d.game,player2_ign:d.player2_ign.trim(),player3_ign:d.player3_ign.trim(),player4_ign:d.player4_ign.trim(),slot_preference:d.slot_preference,status:'pending'};
+ const b=document.getElementById('regSubmit');b.disabled=true;b.textContent='Submitting…';
+ const {error}=await db.from('registrations').insert(payload);b.disabled=false;b.textContent='Submit Registration';
+ if(error){msg('regResult',error.code==='23505'?'This team may already be registered. Please contact the tournament organizer.':'Could not submit. Please try again later.','error');return}
+ f.reset();msg('regResult','Registration received. It will appear after Owner review. Save your team name for reference.','ok');toast('Registration submitted');
+});
+async function loadLeaderboard(){if(!ready())return;const {data,error}=await db.from('public_leaderboard').select('*').order('total_points',{ascending:false}).order('team_name');
+ if(error){document.getElementById('leaderboardRows').innerHTML='<tr><td colspan="5">Leaderboard is temporarily unavailable.</td></tr>';return}
+ document.getElementById('boardState').textContent='VERIFIED';document.getElementById('leaderboardRows').innerHTML=data.length?data.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.team_name)}</td><td>${r.placement_points}</td><td>${r.kills}</td><td><b>${r.total_points}</b></td></tr>`).join(''):'<tr><td colspan="5" class="muted">No verified scores published yet.</td></tr>';
+}
+async function loadNotices(){if(!ready())return;const {data,error}=await db.from('announcements').select('title,body,created_at').eq('is_published',true).order('created_at',{ascending:false});if(error||!data?.length)return;document.getElementById('noticeList').innerHTML=data.map(n=>`<div class="card"><span class="tag">RTN UPDATE</span><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><span class="small">${new Date(n.created_at).toLocaleString('en-IN')}</span></div>`).join('')}
+async function refreshOwner(){if(!ready())return;const {data:{session}}=await db.auth.getSession();document.getElementById('loginCard').classList.toggle('hidden',!!session);document.getElementById('ownerPanel').classList.toggle('hidden',!session);if(session){document.getElementById('ownerEmail').textContent=session.user.email;loadPending()}}
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!ready())return msg('loginMsg','Database setup is not complete.','error');const f=e.currentTarget,b=document.getElementById('loginBtn');b.disabled=true;const {error}=await db.auth.signInWithPassword({email:f.email.value,password:f.password.value});b.disabled=false;if(error){msg('loginMsg','Login failed. Check your account details.','error');return}f.reset();msg('loginMsg','Signed in.','ok');refreshOwner()});
+document.getElementById('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();refreshOwner()});
+async function loadPending(){const box=document.getElementById('pendingList');const {data,error}=await db.from('registrations').select('*').eq('status','pending').order('created_at',{ascending:true});if(error){box.textContent='Could not load registrations. Check Owner permissions and SQL setup.';return}box.innerHTML=data.length?data.map(r=>`<div class="row"><span><b>${esc(r.team_name)}</b><br><span class="small">${esc(r.captain_ign)} · ${esc(r.game)} · ${esc([r.player2_ign,r.player3_ign,r.player4_ign].join(', '))}</span></span><span><button class="btn primary" data-approve="${r.id}">Approve</button> <button class="btn secondary" data-reject="${r.id}">Reject</button></span></div>`).join(''):'No pending registrations.';box.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>setRegistration(b.dataset.approve,'approved'));box.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>setRegistration(b.dataset.reject,'rejected'))}
+async function setRegistration(id,status){const {error}=await db.from('registrations').update({status}).eq('id',id);if(error){toast('Action not allowed. Check Owner account.');return}toast('Registration '+status);loadPending()}
+document.getElementById('scoreForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f).entries());const {error}=await db.from('match_scores').upsert({team_name:d.team_name.trim(),match_no:Number(d.match_no),placement_points:Number(d.placement_points),kills:Number(d.kills),is_verified:true},{onConflict:'team_name,match_no'});if(error){msg('scoreMsg','Could not save score. Confirm you are signed in as Owner.','error');return}f.reset();msg('scoreMsg','Score saved and published to the public leaderboard.','ok');loadLeaderboard()});
+if(ready()){const channel=db.channel('public-live-scores').on('postgres_changes',{event:'*',schema:'public',table:'match_scores'},loadLeaderboard).subscribe();window.addEventListener('beforeunload',()=>db.removeChannel(channel));}
+</script>
+</body></html>
